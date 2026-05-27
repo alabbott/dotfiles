@@ -9,6 +9,7 @@ _G.load_theme = function()
 	if file then
 		vim.cmd("colorscheme " .. file:read("*l"))
 		require("lualine").setup({ options = { theme = file:read("*l") } })
+		-- require("lualine").setup({ options = { theme = catppuccin }})
 	file:close() end
 end
 
