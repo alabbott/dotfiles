@@ -2,10 +2,13 @@
 -- could use a plugin instead, but hey, this is more fun
 -- lualine theme gets stored separately due to possible naming differences
 
-local theme_file = vim.fn.stdpath("config") .. "/lua/config/saved_theme"
+-- your choice is saved in the state dir (keeps the dotfiles repo clean);
+-- the repo's saved_theme is the default until you switch for the first time
+local theme_file = vim.fn.stdpath("state") .. "/saved_theme"
+local default_theme_file = vim.fn.stdpath("config") .. "/lua/config/saved_theme"
 
 _G.load_theme = function()
-    local file = io.open(theme_file, "r")
+    local file = io.open(theme_file, "r") or io.open(default_theme_file, "r")
 	if file then
 		vim.cmd("colorscheme " .. file:read("*l"))
 		require("lualine").setup({ options = { theme = file:read("*l") } })
@@ -14,7 +17,7 @@ _G.load_theme = function()
 end
 
 local themes = { --add more themes here, if installed
-	{ "catppuccin", "catppuccin" },
+	{ "catppuccin", "catppuccin-nvim" },
 	{ "gruvbox", "gruvbox" },
 	{ "pywal16", "pywal16-nvim" },
 }

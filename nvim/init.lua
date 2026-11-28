@@ -26,13 +26,15 @@ Plug('nvim-tree/nvim-web-devicons') --pretty icons
 Plug('folke/which-key.nvim') --mappings popup
 Plug('romgrk/barbar.nvim') --bufferline
 Plug('goolord/alpha-nvim') --pretty startup
-Plug('nvim-treesitter/nvim-treesitter') --improved syntax
+Plug('nvim-treesitter/nvim-treesitter', { ['branch'] = 'main', ['do'] = ':TSUpdate' }) --improved syntax
+Plug('neovim/nvim-lspconfig') --lsp server defaults
+Plug('mason-org/mason.nvim') --installs lsp servers & linters
 Plug('mfussenegger/nvim-lint') --async linter
 Plug('nvim-tree/nvim-tree.lua') --file explorer
 Plug('windwp/nvim-autopairs') --autopairs 
 Plug('lewis6991/gitsigns.nvim') --git
 Plug('numToStr/Comment.nvim') --easier comments
-Plug('norcalli/nvim-colorizer.lua') --color highlight
+Plug('catgoose/nvim-colorizer.lua') --color highlight
 Plug('ibhagwan/fzf-lua') --fuzzy finder and grep
 Plug('numToStr/FTerm.nvim') --floating terminal
 Plug('ron-rs/ron.vim') --ron syntax highlighting
@@ -57,6 +59,7 @@ require("plugins.comment")
 require("plugins.fterm")
 require("plugins.fzf-lua")
 require("plugins.gitsigns")
+require("plugins.lsp")
 require("plugins.lualine")
 require("plugins.nvim-lint")
 require("plugins.nvim-tree")

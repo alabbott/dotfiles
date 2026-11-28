@@ -1,6 +1,5 @@
-require('lint').linters_by_ft = { --some of these need to be installed from package manager
-  lua = {'luac'},
-  python = {'ruff'},
+require('lint').linters_by_ft = { --installed by mason (see plugins/lsp.lua) or brew
+  -- lua & python are covered by lua_ls / ruff lsp
   sh = {'bash'},
   c = {'cppcheck'},
   rust = {'clippy'},

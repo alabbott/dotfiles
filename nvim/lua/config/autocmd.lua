@@ -28,7 +28,8 @@ vim.api.nvim_create_autocmd("BufWritePost", {
   callback = function()
     -- try_lint without arguments runs the linters defined in `linters_by_ft`
     -- for the current filetype, on write
-    require("lint").try_lint()
+    -- ignore_errors: stay quiet if a linter isn't installed (e.g. clippy w/o rust)
+    require("lint").try_lint(nil, { ignore_errors = true })
   end,
 })
 
@@ -58,11 +59,23 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 
--- reload files on external change
---vim.api.nvim_create_autocmd("FocusGained", {
---	pattern = "*",
---	command = "checktime",
---})
+-- reload files on external change (ruff, git checkout, an agent's edits);
+-- autoread is on by default, this makes nvim actually check
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter" }, {
+	pattern = "*",
+	command = "checktime",
+})
+
+
+-- ruff format python on save (sync, so the formatted text is what gets written)
+vim.api.nvim_create_autocmd("BufWritePre", {
+	pattern = "*.py",
+	callback = function(args)
+		if #vim.lsp.get_clients({ bufnr = args.buf, name = "ruff" }) > 0 then
+			vim.lsp.buf.format({ bufnr = args.buf, name = "ruff", timeout_ms = 2000 })
+		end
+	end,
+})
 
 
 -- restore cursor pos on file open
@@ -97,6 +110,8 @@ vim.api.nvim_create_autocmd("User", {
 })
 
 
+-- relative numbers in normal mode, absolute in insert/cmdline
+local augroup = vim.api.nvim_create_augroup("relnum_toggle", { clear = true })
 vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "InsertLeave", "CmdlineLeave", "WinEnter" }, {
    pattern = "*",
    group = augroup,

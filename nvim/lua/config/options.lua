@@ -26,7 +26,7 @@ local options = {
 
 	foldmethod = "expr",
 	foldlevel = 99, --disable folding, lower #s enable
-	foldexpr = "nvim_treesitter#foldexpr()",
+	foldexpr = "v:lua.vim.treesitter.foldexpr()",
 	
 	termguicolors = true,
 
@@ -37,6 +37,7 @@ local options = {
 	concealcursor = "nc",
 
 	splitkeep = 'screen', --stablizie window open/close
+	winborder = "rounded", --border on all floats (hover K, signature help)
 }
 
 for k, v in pairs(options) do
@@ -45,4 +46,9 @@ end
 
 vim.diagnostic.config({
 	signs = false,
+	--show lsp/lint messages at end of line, warnings and errors only
+	--(hints like "x is not accessed" still show as faded text; <leader>e for details)
+	virtual_text = { severity = { min = vim.diagnostic.severity.WARN } },
+	severity_sort = true,
+	float = { border = "rounded", source = true },
 })

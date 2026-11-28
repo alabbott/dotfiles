@@ -20,6 +20,12 @@ wk.add({
 { "<leader>H", desc = "htop terminal" },
 { "<leader>T", desc = "git status" },
 { "<leader>F", desc = "fzf opts" },
+{ "<leader>c", group = "code" },
+{ "<leader>cf", desc = "format" },
+{ "<leader>ci", desc = "toggle inlay hints" },
+{ "<leader>e", desc = "line diagnostics" },
+{ "<leader>D", desc = "all diagnostics" },
+{ "<leader>S", desc = "symbols" },
 })
 
 -- Show hydra mode for leader key pressed
